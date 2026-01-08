@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_work_order_section,access.work.order.section,model_work_order_section,,1,1,1,1
+access_work_branch,access.work.branch,model_work_branch,,1,1,1,1
+access_work_type,access.work.type,model_work_type,,1,1,1,1
+access_work_order_line,access.work.order.line,model_work_order_line,,1,1,1,1
+access_material_work_order_line,access.material.work.order.line,model_material_work_order_line,,1,1,1,1
+access_work_order_state_tracking,access.work.order.state.tracking,model_work_order_state_tracking,,1,1,1,1
+access_doc_attachment_lines,access.doc.attachment.lines,model_doc_attachment_lines,,1,1,1,1
+access_inv_doc_attachment_lines,access.inv.doc.attachment.lines,model_inv_doc_attachment_lines,,1,1,1,1
+access_work_order_merge,access.work.order.merge,model_work_order_merge,,1,1,1,1
+access_work_order_merge_line,access.work.order.merge.line,model_work_order_merge_line,,1,1,1,1

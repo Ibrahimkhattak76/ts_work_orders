@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_work_type_tree" model="ir.ui.view">
+        <field name="name">work.type.tree</field>
+        <field name="model">work.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_work_type_form" model="ir.ui.view">
+        <field name="name">work.type.form</field>
+        <field name="model">work.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_work_type" model="ir.actions.act_window">
+        <field name="name">Work Type</field>
+        <field name="res_model">work.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

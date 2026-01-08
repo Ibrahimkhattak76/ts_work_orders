@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_inv_doc_attachment_lines_tree" model="ir.ui.view">
+        <field name="name">inv.doc.attachment.lines.tree</field>
+        <field name="model">inv.doc.attachment.lines</field>
+        <field name="arch" type="xml">
+            <list string="Document Attachments">
+                <field name="inv_name"/>
+                <field name="inv_file_name"/>
+                <field name="inv_work_order_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_inv_doc_attachment_lines_form" model="ir.ui.view">
+        <field name="name">inv.doc.attachment.lines.form</field>
+        <field name="model">inv.doc.attachment.lines</field>
+        <field name="arch" type="xml">
+            <form string="Document Attachment">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="inv_name"/>
+                            <field name="inv_work_order_id"/>
+                        </group>
+                        <group>
+                            <field name="inv_file_name" invisible="1"/>
+                            <field name="inv_attachments" filename="inv_file_name" widget="binary"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="inv_notes" placeholder="Add notes about this attachment..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_inv_doc_attachment_lines_search" model="ir.ui.view">
+        <field name="name">inv.doc.attachment.lines.search</field>
+        <field name="model">inv.doc.attachment.lines</field>
+        <field name="priority">32</field>
+        <field name="arch" type="xml">
+            <search string="Search Attachments">
+                <filter string="Has Attachment" name="has_attachment" domain="[('inv_attachments','!=',False)]"/>
+                <separator/>
+                <field name="inv_work_order_id"/>
+                <field name="inv_name"/>
+
+
+                <group>
+                    <filter string="Work Order" name="group_work_order" context="{'group_by':'inv_work_order_id'}"/>
+                    <filter string="User" name="group_user" context="{'group_by':'create_uid'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_inv_doc_attachment_lines" model="ir.actions.act_window">
+        <field name="name">Document Attachments</field>
+        <field name="res_model">inv.doc.attachment.lines</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_inv_doc_attachment_lines_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first document attachment
+            </p>
+            <p>
+                Upload and manage document attachments for work orders.
+            </p>
+        </field>
+    </record>
+
+</odoo>

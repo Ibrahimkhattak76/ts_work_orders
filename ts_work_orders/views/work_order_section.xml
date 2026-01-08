@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_work_order_section_search" model="ir.ui.view">
+        <field name="name">work.order.section.search</field>
+        <field name="model">work.order.section</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="wo_number"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_work_order_section_tree" model="ir.ui.view">
+        <field name="name">work.order.section.tree</field>
+        <field name="model">work.order.section</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="branch_id"/>
+                <field name="file_number"/>
+                <field name="notify_number"/>
+                <field name="work_order_number"/>
+                <field name="create_date"/>
+                <field name="wo_number"/>
+                <field name="work_type_id"/>
+                <field name="so_number"/>
+                <field name="team_id"/>
+                <!--                <field name="sale_order_status" widget="selection"/>-->
+                <field name="wo_create_date"/>
+                <field name="actual_amount"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-info="state == 'notification_approval'"
+                       decoration-warning="state == 'work_order_approval'"
+                       decoration-primary="state == 'po_approval'"
+                       decoration-bf="state == 'final_payment_approval'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"/>
+                <!--                <field name="invoice_status" widget="badge"/>-->
+                <!--                <field name="sale_order_status" widget="badge"/>-->
+                <!--                <field name="payment_status" widget="badge"/>-->
+                <field name="has_wo_attachments" widget="boolean_icon"
+                       options="{'icon_true': 'fa-check-circle text-success', 'icon_false': 'fa-times-circle text-muted'}"/>
+
+                <field name="has_inv_attachments" widget="boolean_icon"
+                       options="{'icon_true': 'fa-check-circle text-success', 'icon_false': 'fa-times-circle text-muted'}"/>
+
+            </list>
+        </field>
+    </record>
+
+    <record id="view_work_order_section_form" model="ir.ui.view">
+        <field name="name">work.order.section.form</field>
+        <field name="model">work.order.section</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit_notification" string="Submit for Notification Approval"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+
+                    <!--                    <button name="action_create_so" string="Create Order"-->
+                    <!--                            type="object" class="btn-primary"-->
+                    <!--                            invisible="so_number or state in ['draft']"/>-->
+
+                    <!--                    <button name="action_update_so" string="Update Order"-->
+                    <!--                            type="object" class="btn-info"-->
+                    <!--                            invisible="not so_number"/>-->
+
+                    <button name="action_approve_notification" string="Approve Notification"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'notification_approval'"/>
+
+                    <button name="action_reject_notification" string="Reject Notification"
+                            type="object" class="btn-danger"
+                            invisible="state != 'notification_approval'"/>
+
+                    <button name="action_approve_work_order" string="Approve Work Order"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'work_order_approval'"/>
+
+                    <button name="action_reject_work_order" string="Reject Work Order"
+                            type="object" class="btn-danger"
+                            invisible="state != 'work_order_approval'"/>
+
+                    <button name="action_approve_po" string="Approve PO"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'po_approval'"/>
+
+                    <button name="action_reject_po" string="Reject PO"
+                            type="object" class="btn-danger"
+                            invisible="state != 'po_approval'"/>
+
+                    <button name="action_complete_approve" string="Complete Approve"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'final_payment_approval'"/>
+
+                    <button name="action_reset_to_draft" string="Reset to Draft"
+                            type="object" class="btn-warning"
+                            invisible="state not in ['rejected', 'approved']"/>
+
+                    <!-- Smart Button to view Sale Order -->
+                    <!--                    <button name="action_view_so" type="object" class="oe_stat_button"-->
+                    <!--                            icon="fa-external-link" string="View Order"-->
+                    <!--                            invisible="not so_number"/>-->
+
+                    <button name="action_approve_entry_sheet" string="Approve Entry Sheet"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'entry_sheet_approval'"/>
+
+                    <button name="action_reject_entry_sheet" string="Reject Entry Sheet"
+                            type="object" class="btn-danger"
+                            invisible="state != 'entry_sheet_approval'"/>
+
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,notification_approval,work_order_approval,po_approval,entry_sheet_approval,final_payment_approval,approved,rejected"
+                    />
+                </header>
+
+                <sheet>
+
+                    <!-- Smart Button for Sale Order -->
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_view_so" type="object"
+                                icon="fa-shopping-cart"
+                                invisible="not so_number">
+                            <div class="o_stat_info">
+                                <field name="sale_order_count" widget="statinfo" string="SO"/>
+                            </div>
+                        </button>
+                        <button name="action_view_attachments"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="Attachments"/>
+                        </button>
+
+                        <button name="action_view_invoices"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o"
+                                invisible="not so_number">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+
+                        <button name="action_view_payments"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-money"
+                                invisible="not so_number">
+                            <field name="payment_count" widget="statinfo" string="Payments"/>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Pending approval"
+                            invisible="state != 'draft'"/>
+
+                    <widget name="web_ribbon" title="Pending WO Approval"
+                            bg_color="text-bg-info"
+                            invisible="state != 'notification_approval'"/>
+
+                    <widget name="web_ribbon" title="Pending PO Approval"
+                            bg_color="text-bg-primary"
+                            invisible="state != 'work_order_approval'"/>
+
+                    <widget name="web_ribbon" title="PO Approval"
+                            bg_color="text-bg-warning"
+                            invisible="state != 'po_approval'"/>
+
+                    <widget name="web_ribbon" title="Final Payment Approval"
+                            bg_color="text-bg-success"
+                            invisible="state != 'final_payment_approval'"/>
+
+                    <widget name="web_ribbon" title="Approved"
+                            bg_color="text-bg-success"
+                            invisible="state != 'approved'"/>
+
+                    <widget name="web_ribbon" title="Rejected"
+                            bg_color="text-bg-danger"
+                            invisible="state != 'rejected'"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="wo_number"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="branch_id"/>
+                            <field name="file_number"/>
+                            <field name="notify_number"/>
+                            <field name="work_order_number"/>
+                            <field name="create_date"/>
+                        </group>
+                        <group>
+                            <field name="work_type_id"/>
+                            <field name="so_number"/>
+                            <field name="team_id"/>
+                            <field name="wo_create_date"/>
+                            <!--                            <field name="sale_order_status"/>-->
+                            <field name="actual_amount" readonly="1"/>
+                            <!--                            <field name="invoice_status" readonly="1"/>-->
+                            <!--                            <field name="payment_status" readonly="1"/>-->
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Service Work Order Lines">
+                            <field name="order_line_ids">
+                                <list string="Service Work Order Lines" editable="bottom">
+                                    <field name="product_id" required="1"/>
+                                    <field name="item_code" readonly="1"/>
+                                    <field name="description" readonly="1"/>
+                                    <field name="uom" readonly="1"/>
+                                    <field name="qty"/>
+                                    <field name="in_progress_qty"/>
+                                    <field name="price"/>
+                                    <field name="value" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Material Work Order Lines">
+                            <field name="material_line_ids">
+                                <list string="Material Work Order Lines" editable="bottom">
+                                    <field name="product_id" required="1"/>
+                                    <field name="item_code" readonly="1"/>
+                                    <field name="description" readonly="1"/>
+                                    <field name="uom" readonly="1"/>
+                                    <field name="qty"/>
+                                    <field name="in_progress_qty"/>
+                                    <field name="price" readonly="1"/>
+                                    <field name="value" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="State Tracking">
+                            <field name="state_tracking_ids">
+                                <list string="State Tracking History" readonly="1">
+                                    <field name="state" string="State"/>
+                                    <field name="sub_state" string="Sub State"/>
+                                    <field name="approved_by" string="Approved By"/>
+                                    <field name="date" string="Date" widget="datetime"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Attachments">
+                            <field name="attachment_ids">
+                                <list string="Attachments" editable="bottom">
+                                    <field name="name" required="1"/>
+                                    <field name="file_name" invisible="1"/>
+                                    <field name="attachments" filename="file_name" widget="binary"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Inv Attachments">
+                            <field name="inv_attachment_ids">
+                                <list string="Attachments" editable="bottom">
+                                    <field name="inv_name" required="1"/>
+                                    <field name="inv_file_name" invisible="1"/>
+                                    <field name="inv_attachments" filename="inv_file_name" widget="binary"/>
+                                    <field name="inv_notes"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <chatter>
+                        <field name="message_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_follower_ids"/>
+                    </chatter>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_work_order_section_search" model="ir.ui.view">
+        <field name="name">work.order.section.search</field>
+        <field name="model">work.order.section</field>
+        <field name="arch" type="xml">
+            <search string="Search Work Orders">
+                <!-- Exact match search fields -->
+                <field name="wo_number"
+                       filter_domain="[('wo_number', '=', self)]"/>
+                <field name="work_order_number"
+                       filter_domain="[('work_order_number', '=', self)]"/>
+                <field name="file_number"
+                       filter_domain="[('file_number', '=', self)]"/>
+                <field name="notify_number"
+                       filter_domain="[('notify_number', '=', self)]"/>
+                <field name="so_number"
+                       filter_domain="[('so_number', '=', self)]"/>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_work_order_section" model="ir.actions.act_window">
+        <field name="name">Work Order Section</field>
+        <field name="res_model">work.order.section</field>
+        <field name="view_mode">list,form</field>
+        <!--        <field name="search_view_id" ref="ts_work_orders.view_work_order_section_search"/>-->
+        <field name="context">{}</field>
+    </record>
+
+</odoo>

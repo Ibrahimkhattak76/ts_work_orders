@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_maintenance_root"
+              web_icon="ts_work_orders,static/description/icon.png"
+              name="Maintenance"/>
+
+    <menuitem id="menu_work_order_section"
+              name="Work Order Section"
+              parent="menu_maintenance_root"
+              action="action_work_order_section"/>
+
+    <menuitem id="menu_configuration"
+              name="Configuration"
+              parent="menu_maintenance_root"/>
+
+    <menuitem id="menu_work_type"
+              name="Work Type"
+              parent="menu_configuration"
+              action="action_work_type"/>
+
+    <menuitem id="menu_work_branch"
+              name="Work Branch"
+              parent="menu_configuration"
+              action="action_work_branch"/>
+
+    <menuitem id="menu_doc_attachment_lines"
+              name="Attachments"
+              parent="menu_configuration"
+              action="action_doc_attachment_lines"/>
+
+    <menuitem id="sales_team_config"
+              name="Teams"
+              parent="menu_configuration"
+              action="sales_team.crm_team_action_config"/>
+
+    <menuitem
+            id="res_partner_menu_customer"
+            name="Clients"
+            parent="menu_configuration"
+            action="base.action_partner_form"
+            sequence="5"/>
+
+    <menuitem id="menu_inv_doc_attachment_lines"
+              name="Inv Attachments"
+              parent="menu_configuration"
+              action="action_inv_doc_attachment_lines"/>
+
+    <menuitem id="menu_work_order_merge" name="Merged Work Orders" parent="menu_work_order_section"
+              action="action_work_order_merge" sequence="20"/>
+
+
+</odoo>

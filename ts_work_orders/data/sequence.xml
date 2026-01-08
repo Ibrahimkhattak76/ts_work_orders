@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="sequence_library_book_x" model="ir.sequence">
+            <field name="name">Work Order Sequence</field>
+            <field name="code">work.order.section</field>
+            <field name="prefix">ORDER</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+    <record id="sequence_work_order_merge" model="ir.sequence">
+        <field name="name">Work Order Merge</field>
+        <field name="code">work.order.merge</field>
+        <field name="prefix">MERGE/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>
